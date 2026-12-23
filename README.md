@@ -25,6 +25,17 @@ You need at least one [supported agent](#supported-agents) installed and set up.
 
 It designs the team, launches it, and gives you a link to follow the run live at http://localhost:8642.
 
+### With Nix
+
+The repo is a flake. The package bundles bubblewrap on Linux; a system `bwrap` still takes precedence if one is installed.
+
+```bash
+nix run github:lgtm-collective/neural-swarms -- init      # run without installing
+nix profile install github:lgtm-collective/neural-swarms  # or install `neural-swarm`
+nix develop                                               # dev shell: python 3.12, uv, bubblewrap
+uv run --with pytest pytest                               # run the tests from the dev shell
+```
+
 ## Declarative design
 
 A swarm is one YAML file. It says who the agents are, what each one is told, who may talk to whom, what they may write, and how many tokens they may spend. The harness reads the file and does the rest:

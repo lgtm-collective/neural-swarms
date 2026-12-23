@@ -8,3 +8,7 @@ runs/
 
 .env
 .envrc
+
+# nix build output
+result
+result-*
